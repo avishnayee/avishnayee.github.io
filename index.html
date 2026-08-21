@@ -6,185 +6,553 @@
   <title>Avish Nayee | Enterprise IT Support & Systems Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-surface: #0f172a;
-      --bg-card: rgba(30, 41, 59, 0.7);
-      --bg-card-hover: rgba(51, 65, 85, 0.8);
-      --primary: #38bdf8;
-      --primary-glow: rgba(56, 189, 248, 0.18);
-      --secondary: #818cf8;
-      --accent-green: #34d399;
-      --text-main: #f8fafc;
+      --bg-dark: #070d18;
+      --bg-card: rgba(13, 23, 42, 0.75);
+      --bg-card-hover: rgba(18, 33, 58, 0.85);
+      --primary-cyan: #00e5ff;
+      --primary-glow: rgba(0, 229, 255, 0.35);
+      --accent-green: #00ff66;
+      --text-main: #ffffff;
       --text-sub: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(56, 189, 248, 0.4);
+      --border-cyan: rgba(0, 229, 255, 0.3);
+      --font-mono: 'JetBrains Mono', monospace;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
-    .glow-bg-1 { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); width: 700px; height: 400px; background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(9, 13, 22, 0) 70%); pointer-events: none; z-index: 0; }
-    .container { max-width: 1140px; margin: auto; padding: 0 24px; position: relative; z-index: 1; }
-    header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
-    .brand { font-size: 1.25rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-    .brand-dot { width: 10px; height: 10px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary); }
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a { color: var(--text-sub); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-    .nav-cta { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #040812 !important; padding: 8px 18px; border-radius: 9999px; font-weight: 700 !important; }
-    .hero { padding: 140px 0 60px; text-align: center; }
-    .status-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 9999px; font-size: 0.85rem; font-weight: 600; color: var(--accent-green); margin-bottom: 24px; }
-    .status-pulse { width: 8px; height: 8px; background: var(--accent-green); border-radius: 50%; }
-    .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-subtitle { font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-bottom: 18px; }
-    .hero-description { max-width: 680px; margin: 0 auto 36px; color: var(--text-sub); font-size: 1.05rem; }
-    .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .btn { padding: 13px 26px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-    .btn-solid { background: var(--primary); color: #040812; box-shadow: 0 0 20px var(--primary-glow); }
-    .btn-glass { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
-    .metrics-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 50px; padding: 24px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 16px; }
-    .metric-number { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
-    .metric-label { font-size: 0.75rem; color: var(--text-sub); text-transform: uppercase; font-weight: 600; }
-    .section-wrap { padding: 70px 0; }
-    .sec-title { font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .skill-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-    .icon-wrapper { font-size: 1.5rem; color: var(--primary); margin-bottom: 14px; }
-    .tag-list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag-list span { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; color: var(--text-sub); }
-    .exp-list { display: flex; flex-direction: column; gap: 20px; }
-    .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
-    .exp-header { display: flex; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-    .exp-role { font-size: 1.2rem; font-weight: 700; }
-    .exp-company { color: var(--primary); font-weight: 600; font-size: 0.95rem; }
-    .exp-date { font-size: 0.85rem; color: var(--text-sub); }
-    .exp-duties { list-style: none; padding-left: 0; }
-    .exp-duties li { margin-bottom: 6px; color: var(--text-sub); font-size: 0.95rem; }
-    .contact-banner { background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95)); border: 1px solid var(--border-focus); border-radius: 20px; padding: 40px 20px; text-align: center; }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 30px; }
-    .contact-box { background: rgba(9, 13, 22, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
-    .contact-box i { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
-    .contact-box a, .contact-box p { color: var(--text-main); font-weight: 600; text-decoration: none; font-size: 0.9rem; word-break: break-all; }
-    footer { border-top: 1px solid var(--border); padding: 25px 0; text-align: center; color: var(--text-sub); font-size: 0.85rem; }
-    @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .metrics-bar { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Live Interactive Canvas Background */
+    #network-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Navigation Bar */
+    header {
+      padding: 20px 0;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--primary-cyan);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 229, 255, 0.08);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+    .brand-logo span {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-cyan);
+      letter-spacing: -1px;
+    }
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 50px 0 60px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(0, 229, 255, 0.04);
+      border: 1.5px solid rgba(0, 229, 255, 0.4);
+      border-radius: 50px;
+      color: #38ef7d;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #00ff66;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #00ff66;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1.hero-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      color: var(--primary-cyan);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .hero-desc {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* Action Buttons */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .btn-resume {
+      background: #00e5ff;
+      color: #070d18;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+      border: 1px solid #00e5ff;
+      transition: 0.3s;
+    }
+    .btn-resume:hover {
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(13, 23, 42, 0.6);
+      color: #00e5ff;
+      border: 1.5px solid rgba(0, 229, 255, 0.6);
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+      transition: 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(0, 229, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .btn-block-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Metrics Strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      margin: 40px 0;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .metric-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-cyan);
+      font-family: var(--font-mono);
+    }
+    .metric-lbl {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Section Styles */
+    .section-wrap {
+      padding: 40px 0;
+    }
+    .sec-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-title::before {
+      content: "";
+      width: 4px;
+      height: 24px;
+      background: var(--primary-cyan);
+      border-radius: 2px;
+      box-shadow: 0 0 10px var(--primary-cyan);
+    }
+
+    /* Experience Card */
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      padding: 22px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .exp-role {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-company {
+      color: var(--primary-cyan);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 4px 0 8px;
+    }
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      margin-bottom: 12px;
+    }
+    .exp-duties li {
+      list-style: none;
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+    .exp-duties li::before {
+      content: "•";
+      color: var(--primary-cyan);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Skills Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      padding: 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .skill-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .skill-box h3 i {
+      color: var(--primary-cyan);
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-list span {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
   </style>
 </head>
 <body>
-  <div class="glow-bg-1"></div>
-  <header>
-    <div class="container">
-      <nav>
-        <div class="brand"><div class="brand-dot"></div> AVISH NAYEE</div>
-        <ul class="nav-links">
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="container">
-      <div class="status-pill"><span class="status-pulse"></span> Dubai / GCC / Global Relocation • 1 Month Notice</div>
-      <h1>Enterprise IT Support &<br>Systems Engineer</h1>
-      <p class="hero-subtitle">Cloud Identity, Endpoint Infrastructure & Network Operations</p>
-      <p class="hero-description">Managing IT ecosystems across 200+ endpoints. Expert in Active Directory, Microsoft 365, Windows Server, and secure LAN/WAN/VPN infrastructure with 99%+ uptime.</p>
-                      <div class="hero-actions" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0;">
-          <a href="New%20Avish_Nayee_IT_Resume-v2.pdf" download="Avish_Nayee_Resume.pdf" style="background: #00ff66; color: #070d14; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-size: 0.95rem; box-shadow: 0 0 15px rgba(0,255,102,0.3);">Download Resume</a>
-          <a href="mailto:avishnayee1152@gmail.com" style="background: rgba(255,255,255,0.08); color: #f0f6fc; border: 1px solid rgba(255,255,255,0.2); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 0.95rem;">Get in Touch</a>
-          <a href="https://linkedin.com/in/avishnayee" target="_blank" style="background: rgba(0, 210, 255, 0.1); color: #00d2ff; border: 1px solid rgba(0, 210, 255, 0.4); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 0.95rem;">LinkedIn</a>
-        </div>
 
+  <!-- Live Dynamic Network Grid Background -->
+  <canvas id="network-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <nav>
+        <div class="brand">
+          <div class="brand-logo"><span>AN</span></div>
+          <div class="brand-name">AVISH NAYEE</div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span> Dubai / GCC / Global Relocation • 1 Month Notice[span_0](start_span)[span_0](end_span)
+      </div>
+
+      <h1 class="hero-title">
+        Enterprise IT Support<br>&<br>Systems Engineer
+      </h1>
+
+      <p class="hero-subtitle">
+        Cloud Identity, Endpoint Infrastructure &<br>Network Operations
+      </p>
+
+      <p class="hero-desc">
+        Managing IT ecosystems across 200+ endpoints[span_1](start_span)[span_1](end_span). Expert in Active Directory, Microsoft 365, Windows Server, and secure LAN/WAN/VPN infrastructure with 99%+ uptime[span_2](start_span)[span_2](end_span).
+      </p>
+
+      <div class="hero-actions">
+        <a href="New%20Avish_Nayee_IT_Resume-v2.pdf" download="Avish_Nayee_Resume.pdf" class="btn-resume">
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+        <a href="mailto:avishnayee1152@gmail.com" class="btn-outline">
+          Get in Touch
+        </a>
+        <div class="btn-block-row">
+          <a href="https://linkedin.com/in/avishnayee" target="_blank" class="btn-outline" style="min-width: 140px; margin-top: 4px;">
+            LinkedIn
+          </a>
+        </div>
+      </div>
 
       <div class="metrics-bar">
-        <div><div class="metric-number">200+</div><div class="metric-label">Endpoints</div></div>
-        <div><div class="metric-number">99%+</div><div class="metric-label">Uptime</div></div>
-        <div><div class="metric-number">98%</div><div class="metric-label">SLA</div></div>
-        <div><div class="metric-number">30 Days</div><div class="metric-label">Notice</div></div>
-      </div>
-    </div>
-  </section>
-  <section id="skills" class="section-wrap">
-    <div class="container">
-      <h2 class="sec-title">Core Technical Expertise</h2>
-      <div class="grid-4">
-        <div class="skill-box">
-          <div class="icon-wrapper"><i class="fas fa-cloud"></i></div>
-          <h3>Directory & Cloud</h3>
-          <div class="tag-list"><span>Active Directory</span><span>Azure AD / Entra ID</span><span>M365 Admin</span><span>GPO</span></div>
+        <div class="metric-card">
+          <div class="metric-val">200+</div>
+          <div class="metric-lbl">Endpoints Managed[span_3](start_span)[span_3](end_span)</div>
         </div>
-        <div class="skill-box">
-          <div class="icon-wrapper"><i class="fas fa-server"></i></div>
-          <h3>Servers & OS</h3>
-          <div class="tag-list"><span>Win Server 2016-2022</span><span>Win 10/11</span><span>Linux</span><span>Patch Management</span></div>
+        <div class="metric-card">
+          <div class="metric-val">99%+</div>
+          <div class="metric-lbl">System Uptime[span_4](start_span)[span_4](end_span)</div>
         </div>
-        <div class="skill-box">
-          <div class="icon-wrapper"><i class="fas fa-network-wired"></i></div>
-          <h3>Networking</h3>
-          <div class="tag-list"><span>LAN/WAN</span><span>TCP/IP, DNS, DHCP</span><span>VPN</span><span>Switches</span></div>
+        <div class="metric-card">
+          <div class="metric-val">98%+</div>
+          <div class="metric-lbl">SLA Met[span_5](start_span)[span_5](end_span)</div>
         </div>
-        <div class="skill-box">
-          <div class="icon-wrapper"><i class="fas fa-tools"></i></div>
-          <h3>Hardware & ITSM</h3>
-          <div class="tag-list"><span>200+ Endpoints</span><span>Printers</span><span>Data Recovery</span><span>SLA Tickets</span></div>
+        <div class="metric-card">
+          <div class="metric-val">30 Days</div>
+          <div class="metric-lbl">Notice Period[span_6](start_span)[span_6](end_span)</div>
         </div>
       </div>
-    </div>
-  </section>
-  <section id="experience" class="section-wrap" style="background: rgba(15, 23, 42, 0.4);">
-    <div class="container">
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section-wrap">
       <h2 class="sec-title">Work Experience</h2>
-      <div class="exp-list">
-        <div class="exp-card">
-          <div class="exp-header">
-            <div><div class="exp-role">Executive – Desktop Support Engineer</div><div class="exp-company">CMS IT Services (Client: Torrent Electricals) — Ahmedabad
-</div></div>
-            <div class="exp-date">Dec 2025 – Present</div>
+
+      <div class="exp-card">
+        <div class="exp-role">Executive – Desktop Support Engineer</div>
+        <div class="exp-company">CMS IT Services (Client: Torrent Electricals) — Ahmedabad</div>
+        <div class="exp-date">Dec 2025 – Present[span_7](start_span)[span_7](end_span)</div>
+        <ul class="exp-duties">
+          <li>Manage end-to-end IT desktop infrastructure, resolving L1/L2 incidents to maintain 99%+ system uptime[span_8](start_span)[span_8](end_span).</li>
+          <li>Administer Windows Server environments, Active Directory user permissions, and Microsoft 365 services[span_9](start_span)[span_9](end_span).</li>
+          <li>Execute proactive patch management, OS deployments, and endpoint security compliance[span_10](start_span)[span_10](end_span).</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">Hardware & Network Engineer</div>
+        <div class="exp-company">Webindia Inc — Ahmedabad[span_11](start_span)[span_11](end_span)</div>
+        <div class="exp-date">Sep 2024 – Mar 2025[span_12](start_span)[span_12](end_span)</div>
+        <ul class="exp-duties">
+          <li>Maintained 200+ hardware endpoints including workstations, printers, and switches[span_13](start_span)[span_13](end_span).</li>
+          <li>Configured and troubleshot multi-node LAN/WAN networks, cabling, and router settings[span_14](start_span)[span_14](end_span).</li>
+          <li>Handled system diagnostics, disk cloning, and rapid data recovery operations[span_15](start_span)[span_15](end_span).</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">IT Infra Desktop Engineer</div>
+        <div class="exp-company">Dev Information Technology Ltd — Ahmedabad[span_16](start_span)[span_16](end_span)</div>
+        <div class="exp-date">Sep 2023 – Sep 2024[span_17](start_span)[span_17](end_span)</div>
+        <ul class="exp-duties">
+          <li>Delivered technical support across Windows & Linux environments maintaining 98%+ SLA targets[span_18](start_span)[span_18](end_span).</li>
+          <li>Configured VPN tunnels and local network connections for remote operations[span_19](start_span)[span_19](end_span).</li>
+          <li>Managed Active Directory user provisioning, de-provisioning, and role-based permissions[span_20](start_span)[span_20](end_span).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section-wrap">
+      <h2 class="sec-title">Core Technical Expertise</h2>
+      <div class="grid-2">
+        <div class="skill-box">
+          <h3><i class="fa-solid fa-cloud"></i> Directory & Cloud[span_21](start_span)[span_21](end_span)</h3>
+          <div class="tag-list">
+            <span>Active Directory (AD DS)</span>[span_22](start_span)[span_22](end_span)
+            <span>Azure AD / Entra ID</span>[span_23](start_span)[span_23](end_span)
+            <span>Microsoft 365 Admin</span>[span_24](start_span)[span_24](end_span)
+            <span>GPO Management</span>[span_25](start_span)[span_25](end_span)
           </div>
-          <ul class="exp-duties">
-            <li>• Manage IT desktop infrastructure, resolving L1/L2 incidents to maintain 99%+ system uptime.</li>
-            <li>• Administer Windows Server, Active Directory permissions, and Microsoft 365 services.</li>
-          </ul>
         </div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div><div class="exp-role">Hardware & Network Engineer</div><div class="exp-company">Webindia Inc — Ahmedabad</div></div>
-            <div class="exp-date">Sep 2024 – Mar 2025</div>
+        <div class="skill-box">
+          <h3><i class="fa-solid fa-network-wired"></i> Networking & Security[span_26](start_span)[span_26](end_span)</h3>
+          <div class="tag-list">
+            <span>LAN/WAN Routing</span>[span_27](start_span)[span_27](end_span)
+            <span>TCP/IP & DNS/DHCP</span>[span_28](start_span)[span_28](end_span)
+            <span>VPN Configuration</span>[span_29](start_span)[span_29](end_span)
+            <span>Firewall & Patching</span>[span_30](start_span)[span_30](end_span)
           </div>
-          <ul class="exp-duties">
-            <li>• Supported 200+ endpoints, network printers, and multi-node LAN/WAN routing.</li>
-            <li>• Handled system diagnostics, disk imaging, and rapid data recovery workflows.</li>
-          </ul>
         </div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div><div class="exp-role">IT Infra Desktop Engineer</div><div class="exp-company">Dev Information Technology Ltd — Ahmedabad</div></div>
-            <div class="exp-date">Sep 2023 – Sep 2024</div>
+        <div class="skill-box">
+          <h3><i class="fa-solid fa-server"></i> Hardware & Infra[span_31](start_span)[span_31](end_span)</h3>
+          <div class="tag-list">
+            <span>Enterprise Workstations</span>[span_32](start_span)[span_32](end_span)
+            <span>Network Printers</span>[span_33](start_span)[span_33](end_span)
+            <span>Structured Cabling</span>[span_34](start_span)[span_34](end_span)
+            <span>Data Recovery</span>[span_35](start_span)[span_35](end_span)
           </div>
-          <ul class="exp-duties">
-            <li>• Delivered technical support across Windows and Linux with 98%+ SLA adherence.</li>
-            <li>• Configured secure VPN connections and managed Active Directory access.</li>
-          </ul>
+        </div>
+        <div class="skill-box">
+          <h3><i class="fa-solid fa-headset"></i> ITSM & Operations[span_36](start_span)[span_36](end_span)</h3>
+          <div class="tag-list">
+            <span>SLA Ticket Management</span>[span_37](start_span)[span_37](end_span)
+            <span>Remote Support (RDP/AnyDesk)</span>[span_38](start_span)[span_38](end_span)
+            <span>Asset Tracking</span>[span_39](start_span)[span_39](end_span)
+            <span>OS Deployment</span>[span_40](start_span)[span_40](end_span)
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <section id="contact" class="section-wrap">
-    <div class="container">
-      <div class="contact-banner">
-        <h2 style="font-size: 2rem; margin-bottom: 8px;">Let's Connect</h2>
-        <p style="color: var(--text-sub);">Ready to relocate to Dubai / GCC / Globally.</p>
-        <div class="contact-grid">
-          <div class="contact-box"><i class="fas fa-envelope"></i><p><a href="mailto:avishnayee1152@gmail.com">avishnayee1152@gmail.com</a></p></div>
-          <div class="contact-box"><i class="fas fa-phone-alt"></i><p>+91 97233 38870</p></div>
-          <div class="contact-box"><i class="fas fa-map-marker-alt"></i><p>Gandhinagar, Gujarat</p></div>
-          <div class="contact-box"><i class="fab fa-linkedin"></i><p><a href="https://linkedin.com/in/avishnayee" target="_blank">LinkedIn</a></p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <footer><div class="container"><p>© 2026 Avish Nayee • IT Support & Systems Engineer</p></div></footer>
+    </section>
+
+    <footer>
+      © 2026 Avish Nayee • Enterprise IT Systems Portfolio
+    </footer>
+  </div>
+
+  <!-- Live Moving Network Canvas Logic -->
+  <script>
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+
+    function init() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      particles = [];
+      const particleCount = Math.floor((width * height) / 14000);
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7,
+          radius: Math.random() * 1.8 + 1
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        let p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0, 229, 255, 0.7)";
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          let p2 = particles[j];
+          let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(0, 229, 255, ${0.22 - dist / 500})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    animate();
+  </script>
 </body>
 </html>
