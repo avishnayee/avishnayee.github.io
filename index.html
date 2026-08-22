@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avish Nayee | Enterprise IT Support & Systems Engineer</title>
+  <title>Avish Nayee | IT Support & Systems Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -95,41 +95,12 @@
     }
 
     .hero {
-      padding: 40px 0 50px;
+      padding: 30px 0 50px;
       text-align: center;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 18px;
-      background: rgba(0, 229, 255, 0.04);
-      border: 1.5px solid rgba(0, 229, 255, 0.35);
-      border-radius: 50px;
-      color: var(--accent-green);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 25px;
-      backdrop-filter: blur(6px);
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--accent-green);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent-green);
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.4; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
     h1.hero-title {
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 16px;
@@ -328,6 +299,60 @@
       font-family: var(--font-mono);
     }
 
+    /* Contact Details Section */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-line);
+      padding: 28px;
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      text-align: center;
+      margin-top: 10px;
+    }
+    .contact-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .contact-role-sub {
+      color: var(--primary-cyan);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      font-family: var(--font-mono);
+    }
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .contact-btn-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .contact-btn-item i {
+      color: var(--primary-cyan);
+      font-size: 1.1rem;
+    }
+    .contact-btn-item:hover {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: var(--primary-cyan);
+      transform: translateY(-2px);
+    }
+
     footer {
       text-align: center;
       padding: 30px 0;
@@ -352,12 +377,8 @@
     </header>
 
     <section class="hero">
-      <div class="status-pill">
-        <span class="pulse-dot"></span> Dubai / GCC / Global Relocation • 1 Month Notice
-      </div>
-
       <h1 class="hero-title">
-        Enterprise IT Support<br>&<br>Systems Engineer
+        IT Support<br>&<br>Systems Engineer
       </h1>
 
       <p class="hero-subtitle">
@@ -481,8 +502,28 @@
       </div>
     </section>
 
+    <!-- Direct Contact Details Section -->
+    <section class="section-wrap">
+      <h2 class="sec-title">Get In Touch</h2>
+      <div class="contact-card">
+        <div class="contact-name">Nayee Avishkumar Navinchandra</div>
+        <div class="contact-role-sub">// IT Support & Systems Engineer</div>
+        <div class="contact-grid">
+          <a href="tel:+919723338870" class="contact-btn-item">
+            <i class="fa-solid fa-phone"></i> +91 9723338870
+          </a>
+          <a href="https://wa.me/919723338870" target="_blank" class="contact-btn-item" style="border-color: rgba(56, 239, 125, 0.5);">
+            <i class="fa-brands fa-whatsapp" style="color: #38ef7d;"></i> WhatsApp Chat
+          </a>
+          <a href="mailto:avishnayee1152@gmail.com" class="contact-btn-item">
+            <i class="fa-solid fa-envelope"></i> Email Me
+          </a>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      © 2026 Avish Nayee • Enterprise IT Systems Portfolio
+      © 2026 Nayee Avishkumar Navinchandra • IT Systems Portfolio
     </footer>
   </div>
 
