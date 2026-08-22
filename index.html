@@ -299,6 +299,43 @@
       font-family: var(--font-mono);
     }
 
+    /* College Education Single Card */
+    .edu-card-single {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 22px 24px;
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .edu-degree {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .edu-school {
+      color: var(--primary-cyan);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .edu-year {
+      font-size: 0.85rem;
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      background: rgba(56, 239, 125, 0.1);
+      border: 1px solid rgba(56, 239, 125, 0.3);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
     /* Contact Details Section */
     .contact-card {
       background: var(--bg-card);
@@ -386,7 +423,7 @@
       </p>
 
       <p class="hero-desc">
-        Managing IT ecosystems across 200+ endpoints. Expert in Active Directory, Microsoft 365, Windows Server, and secure LAN/WAN/VPN infrastructure with 99%+ uptime.
+        Managing IT ecosystems across 200+ endpoints[span_2](start_span)[span_2](end_span). Expert in Active Directory, Microsoft 365, Windows Server, and secure LAN/WAN/VPN infrastructure with 99%+ uptime[span_3](start_span)[span_3](end_span).
       </p>
 
       <div class="hero-actions">
@@ -423,6 +460,7 @@
       </div>
     </section>
 
+    <!-- Work Experience Section -->
     <section class="section-wrap">
       <h2 class="sec-title">Work Experience</h2>
 
@@ -460,6 +498,7 @@
       </div>
     </section>
 
+    <!-- Core Skills Section -->
     <section class="section-wrap">
       <h2 class="sec-title">Core Technical Expertise</h2>
       <div class="grid-2">
@@ -499,6 +538,18 @@
             <span>OS Deployment</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- College Education Section -->
+    <section class="section-wrap">
+      <h2 class="sec-title">Education</h2>
+      <div class="edu-card-single">
+        <div>
+          <div class="edu-degree">Diploma in Computer Engineering</div>
+          <div class="edu-school"><i class="fa-solid fa-graduation-cap"></i> Swarnim Startup University</div>
+        </div>
+        <div class="edu-year">Graduated: 2023</div>
       </div>
     </section>
 
