@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avish Nayee | IT Support &amp; Systems Engineer in Ahmedabad</title>
-  <meta name="description" content="Avish Nayee is an IT Support and Systems Engineer available in Ahmedabad, Gandhinagar, Gujarat and worldwide for remote IT, Microsoft 365, Active Directory, networking and endpoint support roles.">
-  <meta name="keywords" content="Avish Nayee, IT Support Engineer Ahmedabad, Systems Engineer Gandhinagar, IT Jobs Ahmedabad, IT Jobs Gandhinagar, Microsoft 365, Active Directory, Desktop Support, Remote IT Support Worldwide">
+  <title>Avish Nayee | IT Support &amp; Systems Engineer</title>
+  <meta name="description" content="Avish Nayee is an IT Support and Systems Engineer specialized in remote IT, Microsoft 365, Active Directory, networking and endpoint support roles.">
+  <meta name="keywords" content="Avish Nayee, IT Support Engineer, Systems Engineer, Microsoft 365, Active Directory, Desktop Support, Network Infrastructure">
   <meta name="author" content="Nayee Avishkumar Navinchandra">
   <meta name="robots" content="index, follow">
-  <meta name="geo.region" content="IN-GJ">
-  <meta name="geo.placename" content="Ahmedabad, Gujarat, India">
   <link rel="canonical" href="https://avishnayee.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://avishnayee.github.io/">
   <meta property="og:title" content="Avish Nayee | IT Support &amp; Systems Engineer">
-  <meta property="og:description" content="IT Support &amp; Systems Engineer available in Ahmedabad, Gandhinagar and worldwide for IT infrastructure and remote support opportunities.">
+  <meta property="og:description" content="IT Support &amp; Systems Engineer available for IT infrastructure and remote support opportunities.">
   <meta property="og:image" content="https://github.com/avishnayee.png">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Avish Nayee | IT Support &amp; Systems Engineer">
-  <meta name="twitter:description" content="Available in Ahmedabad, Gandhinagar and worldwide for IT infrastructure and remote support opportunities.">
+  <meta name="twitter:description" content="IT Support &amp; Systems Engineer available for IT infrastructure and remote support opportunities.">
   <meta name="twitter:image" content="https://github.com/avishnayee.png">
 
   <script type="application/ld+json">
@@ -30,22 +28,9 @@
     "name": "Nayee Avishkumar Navinchandra",
     "alternateName": "Avish Nayee",
     "url": "https://avishnayee.github.io/",
-    "image": "https://github.com/avishnayee.png",
     "jobTitle": "IT Support and Systems Engineer",
     "email": "mailto:avishnayee1152@gmail.com",
     "telephone": "+91-9723338870",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "addressCountry": "IN"
-    },
-    "areaServed": [
-      {"@type": "City", "name": "Ahmedabad"},
-      {"@type": "City", "name": "Gandhinagar"},
-      {"@type": "Country", "name": "India"},
-      {"@type": "Place", "name": "Worldwide"}
-    ],
     "sameAs": [
       "https://github.com/avishnayee",
       "https://linkedin.com/in/avishnayee"
@@ -84,7 +69,15 @@
       min-height: 100vh;
     }
 
-    #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: auto; }
+    #matrix-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
 
     .container { width: 90%; max-width: 1000px; margin: 0 auto; position: relative; z-index: 2; pointer-events: auto; }
 
@@ -99,7 +92,6 @@
       overflow: hidden;
     }
     .brand-logo span { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; color: var(--primary-cyan); letter-spacing: -1px; }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
     .brand-name { font-size: 1.2rem; font-weight: 800; letter-spacing: 1.5px; }
 
     .hero { padding: 30px 0 50px; text-align: center; }
@@ -163,7 +155,7 @@
 </head>
 <body>
 
-  <div id="particles-js"></div>
+  <canvas id="matrix-canvas"></canvas>
 
   <div class="container">
     <header>
@@ -262,29 +254,109 @@
     <footer>© 2026 Nayee Avishkumar Navinchandra • IT Systems Portfolio</footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   <script>
-    particlesJS("particles-js", {
-      "particles": {
-        "number": { "value": 55, "density": { "enable": true, "value_area": 800 } },
-        "color": { "value": "#ffffff" },
-        "shape": { "type": "circle" },
-        "opacity": { "value": 0.5, "random": false },
-        "size": { "value": 3, "random": true },
-        "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.25, "width": 1 },
-        "move": { "enable": true, "speed": 1.2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
-      },
-      "interactivity": {
-        "detect_on": "window",
-        "events": {
-          "onhover": { "enable": true, "mode": "grab" },
-          "onclick": { "enable": true, "mode": "push" },
-          "resize": true
-        },
-        "modes": { "grab": { "distance": 160, "line_linked": { "opacity": 0.6 } } }
-      },
-      "retina_detect": true
-    });
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height, columns, drops, circuits;
+    const fontSize = 15;
+    const chars = '01';
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      columns = Math.floor(width / (fontSize * 1.4));
+      drops = Array.from({ length: columns }, () => Math.random() * -50);
+
+      circuits = [];
+      const traceCount = width < 768 ? 8 : 16;
+      for (let i = 0; i < traceCount; i++) {
+        const isLeft = i % 2 === 0;
+        let x = isLeft ? Math.random() * (width * 0.25) : width - Math.random() * (width * 0.25);
+        let y = Math.random() * height;
+        const points = [{ x, y }];
+        const segments = 3 + Math.floor(Math.random() * 3);
+        for (let s = 0; s < segments; s++) {
+          const step = 40 + Math.random() * 70;
+          const dir = Math.floor(Math.random() * 3);
+          if (dir === 0) y += step;
+          else if (dir === 1) { x += isLeft ? step * 0.7 : -step * 0.7; y += step * 0.7; }
+          else { x += isLeft ? step * 0.7 : -step * 0.7; }
+          points.push({ x, y });
+        }
+        circuits.push({ points, pulse: Math.random() });
+      }
+    }
+
+    function drawCircuits() {
+      circuits.forEach((c) => {
+        ctx.beginPath();
+        ctx.moveTo(c.points[0].x, c.points[0].y);
+        for (let i = 1; i < c.points.length; i++) {
+          ctx.lineTo(c.points[i].x, c.points[i].y);
+        }
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.08)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        c.points.forEach((pt, idx) => {
+          if (idx === 0 || idx === c.points.length - 1) {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 229, 255, 0.22)';
+            ctx.fill();
+          }
+        });
+
+        c.pulse += 0.008;
+        if (c.pulse > 1) c.pulse = 0;
+        const segIdx = Math.floor(c.pulse * (c.points.length - 1));
+        const segT = (c.pulse * (c.points.length - 1)) % 1;
+        const p1 = c.points[segIdx];
+        const p2 = c.points[segIdx + 1];
+        if (p1 && p2) {
+          const px = p1.x + (p2.x - p1.x) * segT;
+          const py = p1.y + (p2.y - p1.y) * segT;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 239, 125, 0.65)';
+          ctx.fill();
+        }
+      });
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(18, 20, 24, 0.16)';
+      ctx.fillRect(0, 0, width, height);
+
+      drawCircuits();
+
+      ctx.font = fontSize + 'px "JetBrains Mono", monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        const x = i * (fontSize * 1.4);
+        const y = drops[i] * fontSize;
+
+        const distFromCenter = Math.abs(x - width / 2) / (width / 2);
+        const baseAlpha = 0.07 + distFromCenter * 0.22;
+
+        ctx.fillStyle = Math.random() > 0.85
+          ? `rgba(56, 239, 125, ${baseAlpha + 0.12})`
+          : `rgba(0, 229, 255, ${baseAlpha})`;
+
+        ctx.fillText(text, x, y);
+
+        if (y > height && Math.random() > 0.98) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.45;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    draw();
   </script>
 </body>
 </html>
