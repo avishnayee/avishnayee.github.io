@@ -44,8 +44,8 @@
   
   <style>
     :root {
-      --bg-dark: #090e13;
-      --bg-card: rgba(14, 22, 30, 0.82);
+      --bg-dark: #070c11;
+      --bg-card: rgba(13, 21, 29, 0.84);
       --primary-cyan: #00e5ff;
       --accent-green: #38ef7d;
       --text-main: #ffffff;
@@ -64,10 +64,10 @@
     body {
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 50% 35%, rgba(9, 14, 19, 0.92) 0%, rgba(9, 14, 19, 0.55) 45%, transparent 80%),
-        radial-gradient(circle at 12% 48%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 88% 48%, rgba(56, 239, 125, 0.07) 0%, transparent 45%),
-        linear-gradient(180deg, #0c131a 0%, #070b0f 100%);
+        radial-gradient(circle at 50% 34%, rgba(7, 12, 17, 0.94) 0%, rgba(7, 12, 17, 0.65) 42%, transparent 80%),
+        radial-gradient(circle at 12% 52%, rgba(0, 229, 255, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 52%, rgba(56, 239, 125, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, #0b1219 0%, #05090d 100%);
       background-attachment: fixed;
       color: var(--text-main);
       overflow-x: hidden;
@@ -101,9 +101,9 @@
     .brand-name { font-size: 1.2rem; font-weight: 800; letter-spacing: 1.5px; }
 
     .hero { padding: 30px 0 50px; text-align: center; }
-    h1.hero-title { font-size: 2.5rem; font-weight: 800; line-height: 1.25; margin-bottom: 16px; letter-spacing: -0.5px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
-    .hero-subtitle { color: var(--primary-cyan); font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; line-height: 1.4; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85); }
-    .hero-desc { color: var(--text-sub); font-size: 0.98rem; max-width: 680px; margin: 0 auto 32px; line-height: 1.6; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+    h1.hero-title { font-size: 2.5rem; font-weight: 800; line-height: 1.25; margin-bottom: 16px; letter-spacing: -0.5px; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95); }
+    .hero-subtitle { color: var(--primary-cyan); font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; line-height: 1.4; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95); }
+    .hero-desc { color: var(--text-sub); font-size: 0.98rem; max-width: 680px; margin: 0 auto 32px; line-height: 1.6; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 40px; }
 
     .btn-resume {
@@ -113,7 +113,7 @@
     }
     .btn-resume:hover { box-shadow: 0 0 35px rgba(0, 229, 255, 0.8); transform: translateY(-2px); }
     .btn-outline {
-      background: rgba(12, 19, 26, 0.86); color: #00e5ff; border: 1.5px solid rgba(0, 229, 255, 0.5);
+      background: rgba(11, 18, 25, 0.88); color: #00e5ff; border: 1.5px solid rgba(0, 229, 255, 0.5);
       padding: 13px 24px; border-radius: 12px; text-decoration: none; font-weight: 700;
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.15); transition: 0.3s;
     }
@@ -122,9 +122,15 @@
 
     .metrics-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; margin: 40px 0; }
     .metric-card {
-      background: linear-gradient(180deg, rgba(16, 26, 35, 0.88), rgba(10, 17, 23, 0.92));
-      border: 1px solid rgba(0, 229, 255, 0.24); padding: 18px; border-radius: 14px; text-align: center;
-      backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(15, 25, 34, 0.90), rgba(9, 15, 21, 0.94));
+      border: 1px solid rgba(0, 229, 255, 0.26); padding: 18px; border-radius: 14px; text-align: center;
+      backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      position: relative; overflow: hidden;
+    }
+    .metric-card::after {
+      content: ""; position: absolute; bottom: 0; left: 14%; right: 14%; height: 2px;
+      background: linear-gradient(90deg, var(--primary-cyan), var(--accent-green));
+      box-shadow: 0 0 10px var(--primary-cyan);
     }
     .metric-val { font-size: 1.6rem; font-weight: 800; color: var(--primary-cyan); font-family: var(--font-mono); }
     .metric-lbl { font-size: 0.75rem; color: var(--text-sub); text-transform: uppercase; margin-top: 4px; font-weight: 600; }
@@ -268,9 +274,9 @@
     const canvas = document.getElementById('infra-canvas');
     const ctx = canvas.getContext('2d');
 
-    let width, height, nodes = [], fiberPaths = [], pulses = [], targetRings = [];
+    let width, height, nodes = [], fiberBundles = [], pulses = [], targetRings = [];
     const mouse = { x: -9999, y: -9999, active: false };
-    let pinnedNodeIdx = -1;
+    let pinnedNodeIdx = 0; // Start with SRV-PRIMARY softly showcased, updates on hover/click
 
     window.addEventListener('mousemove', (e) => {
       mouse.x = e.clientX;
@@ -282,7 +288,7 @@
       mouse.active = false;
     });
 
-    function handleInteract(cx, cy) {
+    function triggerNodeAction(cx, cy) {
       let nearestIdx = -1;
       let minDist = Infinity;
       nodes.forEach((n, idx) => {
@@ -294,26 +300,36 @@
       });
 
       if (nearestIdx !== -1) {
-        const targetNode = nodes[nearestIdx];
-        targetNode.boost = 1.0;
+        const target = nodes[nearestIdx];
+        target.boost = 1.0;
         pinnedNodeIdx = nearestIdx;
 
-        // Concentric holographic sonar rings on the clicked/touched server/router
-        targetRings.push({ x: targetNode.x, y: targetNode.y, r: 8, alpha: 0.9, isGreen: targetNode.isGreen });
+        // Multi-ring holographic sonar pulse centered on the server/router
+        targetRings.push({ x: target.x, y: target.y, r: 8, alpha: 0.95, isGreen: target.isGreen });
         setTimeout(() => {
-          targetRings.push({ x: targetNode.x, y: targetNode.y, r: 6, alpha: 0.75, isGreen: targetNode.isGreen });
-        }, 140);
+          targetRings.push({ x: target.x, y: target.y, r: 5, alpha: 0.85, isGreen: target.isGreen });
+        }, 120);
+        setTimeout(() => {
+          targetRings.push({ x: target.x, y: target.y, r: 3, alpha: 0.70, isGreen: target.isGreen });
+        }, 240);
 
-        // Launch 2 high-speed data packets along its fiber-optic line
-        pulses.push({ pathIdx: nearestIdx, t: 0, speed: 0.013, burst: true });
-        setTimeout(() => {
-          pulses.push({ pathIdx: nearestIdx, t: 0, speed: 0.011, burst: true });
-        }, 180);
+        // Launch high-speed packets across all 3 fiber strands of that node
+        for (let s = 0; s < 3; s++) {
+          setTimeout(() => {
+            pulses.push({
+              bundleIdx: nearestIdx,
+              strand: s,
+              t: 0,
+              speed: 0.013 + s * 0.0015,
+              burst: true
+            });
+          }, s * 75);
+        }
       }
     }
 
     window.addEventListener('click', (e) => {
-      handleInteract(e.clientX, e.clientY);
+      triggerNodeAction(e.clientX, e.clientY);
     });
 
     window.addEventListener('touchstart', (e) => {
@@ -321,168 +337,198 @@
         mouse.x = e.touches[0].clientX;
         mouse.y = e.touches[0].clientY;
         mouse.active = true;
-        handleInteract(mouse.x, mouse.y);
+        triggerNodeAction(mouse.x, mouse.y);
       }
     }, { passive: true });
 
-    // Isometric 3D Server Rack Tower (matches left side of your preview)
-    function drawIsoServerRack(n, alpha, glowStrength) {
+    // Solid 3D Isometric Server Tower with metallic shading, recessed server bays, cooling vents & LEDs
+    function drawRich3DServerTower(n, g, time) {
       const { x, y, w, h } = n;
-      const dx = w * 0.52;
-      const dy = w * 0.26;
+      const dx = w * 0.54;
+      const dy = w * 0.27;
       const topY = y - h / 2;
       const botY = y + h / 2;
 
       ctx.save();
-      if (glowStrength > 0.05) {
+
+      // Floor ambient glow shadow under server rack
+      const floorGlow = ctx.createRadialGradient(x, botY + dy * 0.6, 4, x, botY + dy * 0.6, w * 1.15);
+      floorGlow.addColorStop(0, `rgba(0, 229, 255, ${0.18 + g * 0.25})`);
+      floorGlow.addColorStop(1, 'rgba(0, 229, 255, 0)');
+      ctx.fillStyle = floorGlow;
+      ctx.beginPath();
+      ctx.ellipse(x, botY + dy * 0.6, w * 1.1, dy * 1.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (g > 0.05) {
         ctx.shadowColor = '#00e5ff';
-        ctx.shadowBlur = 24 * glowStrength;
+        ctx.shadowBlur = 24 * g;
       }
 
-      // Top Isometric Face
+      // 1. Top Roof Panel with Metallic Gradient & Cooling Fan Grilles
+      const topGrad = ctx.createLinearGradient(x - dx, topY - dy, x + dx, topY + dy);
+      topGrad.addColorStop(0, '#1b3547');
+      topGrad.addColorStop(0.5, '#122432');
+      topGrad.addColorStop(1, '#0b1721');
+
       ctx.beginPath();
       ctx.moveTo(x, topY - dy);
       ctx.lineTo(x + dx, topY);
       ctx.lineTo(x, topY + dy);
       ctx.lineTo(x - dx, topY);
       ctx.closePath();
-      ctx.fillStyle = `rgba(14, 30, 42, ${Math.min(0.95, alpha * 1.6)})`;
-      ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
-      ctx.lineWidth = 1.2 + glowStrength * 0.8;
+      ctx.fillStyle = topGrad;
       ctx.fill();
+      ctx.strokeStyle = `rgba(0, 229, 255, ${0.42 + g * 0.52})`;
+      ctx.lineWidth = 1.2 + g * 0.6;
       ctx.stroke();
 
-      // Left Front Isometric Face (Server Blades & LEDs)
+      // Top Cooling Vent Slats
+      ctx.strokeStyle = `rgba(0, 229, 255, ${0.22 + g * 0.3})`;
+      ctx.lineWidth = 1;
+      for (let v = -1; v <= 1; v++) {
+        ctx.beginPath();
+        ctx.moveTo(x - dx * 0.32 + v * 5, topY - dy * 0.25 + v * 2.5);
+        ctx.lineTo(x + dx * 0.22 + v * 5, topY + dy * 0.28 + v * 2.5);
+        ctx.stroke();
+      }
+
+      // 2. Left Front Face (Main Server Rack Bay)
+      const leftGrad = ctx.createLinearGradient(x - dx, topY, x, botY + dy);
+      leftGrad.addColorStop(0, '#132736');
+      leftGrad.addColorStop(0.5, '#0d1b26');
+      leftGrad.addColorStop(1, '#081118');
+
       ctx.beginPath();
       ctx.moveTo(x - dx, topY);
       ctx.lineTo(x, topY + dy);
       ctx.lineTo(x, botY + dy);
       ctx.lineTo(x - dx, botY);
       ctx.closePath();
-      ctx.fillStyle = `rgba(10, 21, 30, ${Math.min(0.95, alpha * 1.7)})`;
+      ctx.fillStyle = leftGrad;
       ctx.fill();
+      ctx.strokeStyle = `rgba(0, 229, 255, ${0.45 + g * 0.52})`;
       ctx.stroke();
 
-      // Right Side Isometric Face
+      // 3. Right Side Panel (Dark Brushed Steel)
+      const rightGrad = ctx.createLinearGradient(x, topY + dy, x + dx, botY);
+      rightGrad.addColorStop(0, '#0c1822');
+      rightGrad.addColorStop(1, '#060c12');
+
       ctx.beginPath();
       ctx.moveTo(x, topY + dy);
       ctx.lineTo(x + dx, topY);
       ctx.lineTo(x + dx, botY);
       ctx.lineTo(x, botY + dy);
       ctx.closePath();
-      ctx.fillStyle = `rgba(7, 15, 22, ${Math.min(0.95, alpha * 1.7)})`;
+      ctx.fillStyle = rightGrad;
       ctx.fill();
+      ctx.strokeStyle = `rgba(0, 229, 255, ${0.30 + g * 0.45})`;
       ctx.stroke();
 
-      // Server Rack Blades & Status LEDs on Front Face
-      const blades = 5;
-      for (let i = 0; i < blades; i++) {
-        const frac = (i + 0.5) / blades;
-        const byLeft = topY + frac * h;
-        const byCenter = topY + dy + frac * h;
-
-        ctx.strokeStyle = `rgba(0, 229, 255, ${alpha * 0.65})`;
-        ctx.lineWidth = 0.9;
+      // Side Vertical Ventilation Slots
+      ctx.strokeStyle = `rgba(56, 239, 125, ${0.22 + g * 0.35})`;
+      for (let s = 0; s < 3; s++) {
+        const sx = x + dx * (0.28 + s * 0.22);
+        const syTop = topY + dy * (0.72 - s * 0.22) + 8;
+        const syBot = botY + dy * (0.72 - s * 0.22) - 8;
         ctx.beginPath();
-        ctx.moveTo(x - dx + 4, byLeft + 2);
-        ctx.lineTo(x - 4, byCenter - 1);
+        ctx.moveTo(sx, syTop);
+        ctx.lineTo(sx, syBot);
+        ctx.stroke();
+      }
+
+      // 4. Recessed 1U/2U Blade Chassis Bays on Left Front Face
+      const bladeCount = 6;
+      const margin = 4;
+      for (let i = 0; i < bladeCount; i++) {
+        const f0 = (i + 0.14) / bladeCount;
+        const f1 = (i + 0.86) / bladeCount;
+
+        const yL0 = topY + f0 * h;
+        const yL1 = topY + f1 * h;
+        const yC0 = topY + dy + f0 * h;
+        const yC1 = topY + dy + f1 * h;
+
+        // Recessed Dark Bay Interior
+        ctx.beginPath();
+        ctx.moveTo(x - dx + margin, yL0 + 2);
+        ctx.lineTo(x - margin, yC0 - 2);
+        ctx.lineTo(x - margin, yC1 - 2);
+        ctx.lineTo(x - dx + margin, yL1 + 2);
+        ctx.closePath();
+        ctx.fillStyle = '#050b10';
+        ctx.fill();
+        ctx.strokeStyle = `rgba(0, 229, 255, ${0.28 + g * 0.45})`;
+        ctx.lineWidth = 0.8;
         ctx.stroke();
 
-        // Blinking Green & Cyan LED dots
+        // Blinking Server Activity LEDs (Green & Cyan)
+        const blink = 0.65 + 0.35 * Math.sin(time * 0.005 + i * 1.7);
+        const ledX = x - dx + margin + 4;
+        const ledY = (yL0 + yL1) * 0.5 + 1.5;
+
         ctx.fillStyle = i % 2 === 0
-          ? `rgba(56, 239, 125, ${Math.min(1, alpha * 1.8)})`
-          : `rgba(0, 229, 255, ${Math.min(1, alpha * 1.8)})`;
+          ? `rgba(56, 239, 125, ${Math.min(1, (0.7 + g * 0.3) * blink)})`
+          : `rgba(0, 229, 255, ${Math.min(1, (0.7 + g * 0.3) * blink)})`;
         ctx.beginPath();
-        ctx.arc(x - dx + 7, byLeft + 3.5, 1.4 + glowStrength * 0.6, 0, Math.PI * 2);
+        ctx.arc(ledX, ledY, 1.5 + g * 0.5, 0, Math.PI * 2);
         ctx.fill();
+
+        // Glowing Blade Drive Bars
+        for (let b = 0; b < 4; b++) {
+          const bt = 0.25 + b * 0.16;
+          const bx = (x - dx + margin) * (1 - bt) + (x - margin) * bt;
+          const byTop = yL0 * (1 - bt) + yC0 * bt + 2;
+          const byBot = yL1 * (1 - bt) + yC1 * bt - 2;
+          ctx.strokeStyle = `rgba(0, 229, 255, ${0.24 + g * 0.45})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(bx, byTop);
+          ctx.lineTo(bx, byBot);
+          ctx.stroke();
+        }
       }
 
       ctx.restore();
     }
 
-    // Isometric 3D Router with Antennas (matches top-right of your preview)
-    function drawIsoRouter(n, alpha, glowStrength) {
+    // Solid 3D Isometric Dual-Antenna Enterprise Router
+    function drawRich3DRouter(n, g, time) {
       const { x, y, w } = n;
-      const dx = w * 0.55;
-      const dy = w * 0.28;
-      const boxH = 12;
-
-      ctx.save();
-      if (glowStrength > 0.05) {
-        ctx.shadowColor = '#38ef7d';
-        ctx.shadowBlur = 24 * glowStrength;
-      }
-
-      ctx.strokeStyle = `rgba(56, 239, 125, ${alpha})`;
-      ctx.lineWidth = 1.2 + glowStrength * 0.8;
-
-      // Dual Antennas
-      ctx.beginPath();
-      ctx.moveTo(x - dx * 0.35, y - dy * 0.4);
-      ctx.lineTo(x - dx * 0.45, y - dy * 0.4 - 18);
-      ctx.moveTo(x + dx * 0.35, y - dy * 0.4);
-      ctx.lineTo(x + dx * 0.45, y - dy * 0.4 - 18);
-      ctx.stroke();
-
-      // Top Isometric Chassis
-      ctx.beginPath();
-      ctx.moveTo(x, y - dy);
-      ctx.lineTo(x + dx, y);
-      ctx.lineTo(x, y + dy);
-      ctx.lineTo(x - dx, y);
-      ctx.closePath();
-      ctx.fillStyle = `rgba(12, 26, 32, ${Math.min(0.95, alpha * 1.6)})`;
-      ctx.fill();
-      ctx.stroke();
-
-      // Front Left & Right Thickness
-      ctx.beginPath();
-      ctx.moveTo(x - dx, y);
-      ctx.lineTo(x, y + dy);
-      ctx.lineTo(x, y + dy + boxH);
-      ctx.lineTo(x - dx, y + boxH);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(x, y + dy);
-      ctx.lineTo(x + dx, y);
-      ctx.lineTo(x + dx, y + boxH);
-      ctx.lineTo(x, y + dy + boxH);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Port Status LEDs
-      for (let i = 0; i < 4; i++) {
-        const t = (i + 1) / 5;
-        const lx = x - dx * (1 - t);
-        const ly = y + dy * t + boxH * 0.5;
-        ctx.fillStyle = `rgba(0, 229, 255, ${Math.min(1, alpha * 1.8)})`;
-        ctx.beginPath();
-        ctx.arc(lx, ly, 1.3 + glowStrength * 0.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
-    }
-
-    // Isometric 3D Core Switch Unit (matches right side rack switch)
-    function drawIsoSwitch(n, alpha, glowStrength) {
-      const { x, y, w } = n;
-      const dx = w * 0.58;
+      const dx = w * 0.56;
       const dy = w * 0.28;
       const boxH = 14;
 
       ctx.save();
-      if (glowStrength > 0.05) {
-        ctx.shadowColor = '#00e5ff';
-        ctx.shadowBlur = 24 * glowStrength;
+      if (g > 0.05) {
+        ctx.shadowColor = '#38ef7d';
+        ctx.shadowBlur = 24 * g;
       }
 
-      ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
-      ctx.lineWidth = 1.2 + glowStrength * 0.8;
+      // Dual High-Gain Antennas with Glowing Tips
+      ctx.strokeStyle = `rgba(56, 239, 125, ${0.65 + g * 0.35})`;
+      ctx.lineWidth = 1.8;
+      const ant1X = x - dx * 0.35, ant1Y = y - dy * 0.4;
+      const ant2X = x + dx * 0.35, ant2Y = y - dy * 0.4;
+
+      ctx.beginPath();
+      ctx.moveTo(ant1X, ant1Y);
+      ctx.lineTo(ant1X - 7, ant1Y - 22);
+      ctx.moveTo(ant2X, ant2Y);
+      ctx.lineTo(ant2X + 7, ant2Y - 22);
+      ctx.stroke();
+
+      ctx.fillStyle = '#38ef7d';
+      ctx.beginPath();
+      ctx.arc(ant1X - 7, ant1Y - 22, 1.8, 0, Math.PI * 2);
+      ctx.arc(ant2X + 7, ant2Y - 22, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Top Chassis Face
+      const topGrad = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+      topGrad.addColorStop(0, '#183635');
+      topGrad.addColorStop(1, '#0b191e');
 
       ctx.beginPath();
       ctx.moveTo(x, y - dy);
@@ -490,87 +536,174 @@
       ctx.lineTo(x, y + dy);
       ctx.lineTo(x - dx, y);
       ctx.closePath();
-      ctx.fillStyle = `rgba(12, 24, 34, ${Math.min(0.95, alpha * 1.6)})`;
+      ctx.fillStyle = topGrad;
       ctx.fill();
+      ctx.strokeStyle = `rgba(56, 239, 125, ${0.5 + g * 0.48})`;
+      ctx.lineWidth = 1.2 + g * 0.5;
       ctx.stroke();
 
+      // Left Front Panel
       ctx.beginPath();
       ctx.moveTo(x - dx, y);
       ctx.lineTo(x, y + dy);
       ctx.lineTo(x, y + dy + boxH);
       ctx.lineTo(x - dx, y + boxH);
       ctx.closePath();
+      ctx.fillStyle = '#0a181e';
       ctx.fill();
       ctx.stroke();
 
+      // Right Side Panel
       ctx.beginPath();
       ctx.moveTo(x, y + dy);
       ctx.lineTo(x + dx, y);
       ctx.lineTo(x + dx, y + boxH);
       ctx.lineTo(x, y + dy + boxH);
       ctx.closePath();
+      ctx.fillStyle = '#061015';
       ctx.fill();
       ctx.stroke();
 
-      // RJ45 Switch Ports
-      for (let i = 0; i < 6; i++) {
-        const t = (i + 0.8) / 7;
-        const px = x - dx * (1 - t);
-        const py = y + dy * t + boxH * 0.45;
+      // Glowing WAN/LAN Status LEDs
+      for (let i = 0; i < 5; i++) {
+        const t = (i + 0.8) / 5.8;
+        const lx = x - dx * (1 - t);
+        const ly = y + dy * t + boxH * 0.5;
+        const pulseLed = 0.6 + 0.4 * Math.sin(time * 0.007 + i);
         ctx.fillStyle = i % 2 === 0
-          ? `rgba(56, 239, 125, ${Math.min(1, alpha * 1.7)})`
-          : `rgba(0, 229, 255, ${Math.min(1, alpha * 1.7)})`;
-        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
+          ? `rgba(56, 239, 125, ${pulseLed})`
+          : `rgba(0, 229, 255, ${pulseLed})`;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 1.5 + g * 0.4, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       ctx.restore();
     }
 
-    // Holographic Diagnostic HUD Card on Hover / Click
-    function drawDiagnosticHUD(n, glowStrength) {
-      if (glowStrength <= 0.22) return;
+    // Solid 3D Isometric Multi-Port Switch / Firewall Unit
+    function drawRich3DSwitch(n, g, time) {
+      const { x, y, w } = n;
+      const dx = w * 0.60;
+      const dy = w * 0.29;
+      const boxH = 16;
 
       ctx.save();
-      const boxW = 168;
-      const boxH = 54;
+      if (g > 0.05) {
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 24 * g;
+      }
+
+      const topGrad = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+      topGrad.addColorStop(0, '#193244');
+      topGrad.addColorStop(1, '#0b1721');
+
+      ctx.beginPath();
+      ctx.moveTo(x, y - dy);
+      ctx.lineTo(x + dx, y);
+      ctx.lineTo(x, y + dy);
+      ctx.lineTo(x - dx, y);
+      ctx.closePath();
+      ctx.fillStyle = topGrad;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(0, 229, 255, ${0.48 + g * 0.5})`;
+      ctx.lineWidth = 1.2 + g * 0.5;
+      ctx.stroke();
+
+      // Left Front Patch Panel Face
+      ctx.beginPath();
+      ctx.moveTo(x - dx, y);
+      ctx.lineTo(x, y + dy);
+      ctx.lineTo(x, y + dy + boxH);
+      ctx.lineTo(x - dx, y + boxH);
+      ctx.closePath();
+      ctx.fillStyle = '#09151f';
+      ctx.fill();
+      ctx.stroke();
+
+      // Right Side Face
+      ctx.beginPath();
+      ctx.moveTo(x, y + dy);
+      ctx.lineTo(x + dx, y);
+      ctx.lineTo(x + dx, y + boxH);
+      ctx.lineTo(x, y + dy + boxH);
+      ctx.closePath();
+      ctx.fillStyle = '#060e15';
+      ctx.fill();
+      ctx.stroke();
+
+      // Dual-row RJ45 Ethernet Ports with Glowing Link Lights
+      for (let row = 0; row < 2; row++) {
+        for (let i = 0; i < 6; i++) {
+          const t = (i + 0.7) / 6.7;
+          const px = x - dx * (1 - t);
+          const py = y + dy * t + boxH * (0.32 + row * 0.36);
+          const blink = 0.65 + 0.35 * Math.sin(time * 0.006 + i * 1.3 + row);
+          ctx.fillStyle = (i + row) % 2 === 0
+            ? `rgba(56, 239, 125, ${blink})`
+            : `rgba(0, 229, 255, ${blink})`;
+          ctx.fillRect(px - 1.6, py - 1.4, 3.2, 2.8);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // Holographic Diagnostic HUD Card (appears on hover or click/touch)
+    function drawDiagnosticHUD(n, g) {
+      if (g <= 0.20) return;
+
+      ctx.save();
+      const boxW = 178;
+      const boxH = 58;
       const bx = n.side === 'left'
-        ? n.x + n.w * 0.58 + 12
-        : n.x - n.w * 0.58 - boxW - 12;
+        ? n.x + n.w * 0.58 + 14
+        : n.x - n.w * 0.58 - boxW - 14;
       const by = n.y - boxH / 2;
 
       const accent = n.isGreen ? '#38ef7d' : '#00e5ff';
-      const borderCol = n.isGreen ? 'rgba(56, 239, 125, 0.8)' : 'rgba(0, 229, 255, 0.8)';
+      const borderCol = n.isGreen ? 'rgba(56, 239, 125, 0.85)' : 'rgba(0, 229, 255, 0.85)';
 
-      ctx.globalAlpha = Math.min(1, (glowStrength - 0.2) * 1.35);
+      ctx.globalAlpha = Math.min(1, (g - 0.18) * 1.35);
 
-      // Connector pointer line from node to HUD card
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(n.side === 'left' ? n.x + n.w * 0.45 : n.x - n.w * 0.45, n.y);
-      ctx.lineTo(n.side === 'left' ? bx : bx + boxW, n.y);
-      ctx.stroke();
-
-      // Dark Glass HUD Card
-      ctx.fillStyle = 'rgba(8, 16, 23, 0.94)';
+      // Callout Connector Line with glowing dot
+      const startX = n.side === 'left' ? n.x + n.w * 0.42 : n.x - n.w * 0.42;
+      const endX = n.side === 'left' ? bx : bx + boxW;
       ctx.strokeStyle = borderCol;
       ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(startX, n.y);
+      ctx.lineTo(endX, n.y);
+      ctx.stroke();
+
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(startX, n.y, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dark Glass HUD Panel
+      ctx.shadowColor = accent;
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = 'rgba(7, 15, 22, 0.95)';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.roundRect(bx, by, boxW, boxH, 6);
       ctx.fill();
       ctx.stroke();
+      ctx.shadowBlur = 0;
 
-      // Header Line
+      // HUD Title
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(n.title, bx + 9, by + 15);
+      ctx.fillText(n.title, bx + 10, by + 16);
 
-      // Status Line 1 & 2
+      // HUD Metrics
       ctx.font = '500 8.5px "JetBrains Mono", monospace';
       ctx.fillStyle = accent;
-      ctx.fillText(n.stat1, bx + 9, by + 30);
+      ctx.fillText(n.stat1, bx + 10, by + 32);
       ctx.fillStyle = '#a0aec0';
-      ctx.fillText(n.stat2, bx + 9, by + 43);
+      ctx.fillText(n.stat2, bx + 10, by + 46);
 
       ctx.restore();
     }
@@ -579,7 +712,7 @@
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       nodes = [];
-      fiberPaths = [];
+      fiberBundles = [];
       pulses = [];
       targetRings = [];
 
@@ -587,7 +720,7 @@
       const scale = isMobile ? 0.62 : 1;
 
       const specs = [
-        // Left Isometric Server Cluster (kept clear of center text)
+        // Left 3D Server Cluster
         {
           type: 'rack',
           side: 'left',
@@ -595,10 +728,10 @@
           title: 'NODE: SRV-PRIMARY // ONLINE',
           stat1: '• CPU: 14%  • RAM: 32%',
           stat2: '• UPTIME: 99.99%',
-          rx: 0.08,
-          ry: 0.44,
-          w: 58 * scale,
-          h: 92 * scale
+          rx: 0.085,
+          ry: 0.43,
+          w: 64 * scale,
+          h: 102 * scale
         },
         {
           type: 'rack',
@@ -607,10 +740,10 @@
           title: 'NODE: AD-DC01 // SYNCED',
           stat1: '• M365 + ENTRA ID: OK',
           stat2: '• 200+ ENDPOINTS ACTIVE',
-          rx: 0.04,
-          ry: 0.64,
-          w: 52 * scale,
-          h: 82 * scale
+          rx: 0.038,
+          ry: 0.63,
+          w: 56 * scale,
+          h: 88 * scale
         },
         {
           type: 'switch',
@@ -621,11 +754,11 @@
           stat2: '• PACKET LOSS: 0%',
           rx: 0.11,
           ry: 0.77,
-          w: 62 * scale,
-          h: 26 * scale
+          w: 66 * scale,
+          h: 28 * scale
         },
 
-        // Right Isometric Router, Switch & Firewall Cluster
+        // Right 3D Router, Firewall & Switch Cluster
         {
           type: 'router',
           side: 'right',
@@ -634,8 +767,8 @@
           stat1: '• DUAL-WAN BGP: ACTIVE',
           stat2: '• VPN TUNNELS: SECURE',
           rx: 0.90,
-          ry: 0.36,
-          w: 64 * scale,
+          ry: 0.35,
+          w: 68 * scale,
           h: 28 * scale
         },
         {
@@ -645,9 +778,9 @@
           title: 'EDGE-FW // SECURE',
           stat1: '• ACTIVE  • 0 THREATS',
           stat2: '• IDS/IPS SHIELD: ON',
-          rx: 0.89,
+          rx: 0.885,
           ry: 0.56,
-          w: 64 * scale,
+          w: 68 * scale,
           h: 28 * scale
         },
         {
@@ -657,66 +790,70 @@
           title: 'CLOUD-SYNC // COMPLIANT',
           stat1: '• BACKUP & DR: VERIFIED',
           stat2: '• SLA TARGET: 99%+ MET',
-          rx: 0.92,
-          ry: 0.75,
-          w: 64 * scale,
+          rx: 0.915,
+          ry: 0.76,
+          w: 68 * scale,
           h: 28 * scale
         }
       ];
 
-      specs.forEach((s) => {
+      specs.forEach((s, idx) => {
         const x = width * s.rx;
         const y = height * s.ry;
-        nodes.push({ ...s, x, y, glow: 0, boost: 0 });
+        nodes.push({ ...s, x, y, glow: idx === 0 ? 0.65 : 0, boost: idx === 0 ? 0.65 : 0 });
 
-        // Fiber-optic conduit curving smoothly into outer edge of hero/metrics without crossing center text
         const targetX = s.side === 'left'
-          ? width * (isMobile ? 0.24 : 0.28)
-          : width * (isMobile ? 0.76 : 0.72);
-        const targetY = height * 0.86;
-        const cp1x = x;
-        const cp1y = targetY;
-        const cp2x = (x + targetX) * 0.5;
-        const cp2y = targetY;
+          ? width * (isMobile ? 0.24 : 0.29)
+          : width * (isMobile ? 0.76 : 0.71);
+        const targetY = height * 0.87;
+        const startY = y + (s.type === 'rack' ? s.h * 0.48 : 16);
 
-        fiberPaths.push({
+        fiberBundles.push({
           x0: x,
-          y0: y + (s.type === 'rack' ? s.h * 0.45 : 14),
-          cp1x,
-          cp1y,
-          cp2x,
-          cp2y,
+          y0: startY,
           x1: targetX,
           y1: targetY,
           isGreen: s.isGreen
         });
 
         pulses.push({
-          pathIdx: fiberPaths.length - 1,
+          bundleIdx: idx,
+          strand: idx % 3,
           t: Math.random(),
-          speed: 0.0025 + Math.random() * 0.0012,
+          speed: 0.0026 + Math.random() * 0.0012,
           burst: false
         });
       });
     }
 
-    function cubicBezierPoint(p, t) {
+    function getStrandPoint(b, strand, t) {
+      const offset = (strand - 1) * 5.5;
+      const x0 = b.x0 + offset * 0.6;
+      const y0 = b.y0 + Math.abs(offset) * 0.4;
+      const x1 = b.x1;
+      const y1 = b.y1 + offset;
+      const cp1x = x0;
+      const cp1y = y1;
+      const cp2x = (x0 + x1) * 0.5;
+      const cp2y = y1;
+
       const u = 1 - t;
       const tt = t * t;
       const uu = u * u;
       const uuu = uu * u;
       const ttt = tt * t;
+
       return {
-        x: uuu * p.x0 + 3 * uu * t * p.cp1x + 3 * u * tt * p.cp2x + ttt * p.x1,
-        y: uuu * p.y0 + 3 * uu * t * p.cp1y + 3 * u * tt * p.cp2y + ttt * p.y1
+        x: uuu * x0 + 3 * uu * t * cp1x + 3 * u * tt * cp2x + ttt * x1,
+        y: uuu * y0 + 3 * uu * t * cp1y + 3 * u * tt * cp2y + ttt * y1
       };
     }
 
-    function render() {
+    function render(time) {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle isometric/architectural grid on outer margins
-      ctx.strokeStyle = 'rgba(0, 229, 255, 0.03)';
+      // Subtle architectural floor grid
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.028)';
       ctx.lineWidth = 1;
       const step = 64;
       for (let gx = 0; gx < width; gx += step) {
@@ -732,7 +869,7 @@
         ctx.stroke();
       }
 
-      // Soft interactive cursor spotlight
+      // Soft cursor spotlight
       if (mouse.active) {
         const spot = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 180);
         spot.addColorStop(0, 'rgba(0, 229, 255, 0.09)');
@@ -744,42 +881,51 @@
         ctx.fill();
       }
 
-      // Update hover & click glow levels
+      // Smoothly update hover/click glow
       nodes.forEach((n, idx) => {
         const dist = mouse.active ? Math.hypot(mouse.x - n.x, mouse.y - n.y) : 9999;
-        const hoverTarget = dist < 160 ? 1 - dist / 160 : 0;
-        if (n.boost > 0) n.boost = Math.max(0, n.boost - 0.008);
+        const hoverTarget = dist < 165 ? 1 - dist / 165 : 0;
+        if (n.boost > 0) n.boost = Math.max(0, n.boost - 0.005);
         const pinTarget = (pinnedNodeIdx === idx && n.boost > 0.1) ? n.boost : 0;
         const targetGlow = Math.max(hoverTarget, pinTarget);
         n.glow += (targetGlow - n.glow) * 0.14;
       });
 
-      // Draw fiber-optic conduits
-      fiberPaths.forEach((p, idx) => {
+      // Draw 3-Strand Glowing Fiber-Optic Bundles
+      fiberBundles.forEach((b, idx) => {
         const g = nodes[idx] ? nodes[idx].glow : 0;
-        const grad = ctx.createLinearGradient(p.x0, p.y0, p.x1, p.y1);
-        if (p.isGreen) {
-          grad.addColorStop(0, `rgba(56, 239, 125, ${0.32 + g * 0.55})`);
-          grad.addColorStop(0.7, `rgba(0, 229, 255, ${0.18 + g * 0.35})`);
-          grad.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
-        } else {
-          grad.addColorStop(0, `rgba(0, 229, 255, ${0.32 + g * 0.55})`);
-          grad.addColorStop(0.7, `rgba(56, 239, 125, ${0.18 + g * 0.35})`);
-          grad.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
-        }
+        for (let s = 0; s < 3; s++) {
+          const offset = (s - 1) * 5.5;
+          const x0 = b.x0 + offset * 0.6;
+          const y0 = b.y0 + Math.abs(offset) * 0.4;
+          const x1 = b.x1;
+          const y1 = b.y1 + offset;
 
-        ctx.beginPath();
-        ctx.moveTo(p.x0, p.y0);
-        ctx.bezierCurveTo(p.cp1x, p.cp1y, p.cp2x, p.cp2y, p.x1, p.y1);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5 + g * 1.4;
-        ctx.stroke();
+          const grad = ctx.createLinearGradient(x0, y0, x1, y1);
+          const isGreenStrand = (b.isGreen && s !== 1) || (!b.isGreen && s === 1);
+          if (isGreenStrand) {
+            grad.addColorStop(0, `rgba(56, 239, 125, ${0.32 + g * 0.55})`);
+            grad.addColorStop(0.75, `rgba(0, 229, 255, ${0.20 + g * 0.35})`);
+            grad.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
+          } else {
+            grad.addColorStop(0, `rgba(0, 229, 255, ${0.34 + g * 0.55})`);
+            grad.addColorStop(0.75, `rgba(56, 239, 125, ${0.20 + g * 0.35})`);
+            grad.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.bezierCurveTo(x0, y1, (x0 + x1) * 0.5, y1, x1, y1);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = (s === 1 ? 1.6 : 1.1) + g * 1.1;
+          ctx.stroke();
+        }
       });
 
-      // Draw glowing data packets traveling along fibers
+      // Draw Traveling Data Packets
       for (let i = pulses.length - 1; i >= 0; i--) {
         const pulse = pulses[i];
-        const nodeGlow = nodes[pulse.pathIdx] ? nodes[pulse.pathIdx].glow : 0;
+        const nodeGlow = nodes[pulse.bundleIdx] ? nodes[pulse.bundleIdx].glow : 0;
         pulse.t += pulse.speed * (1 + nodeGlow * 1.3);
 
         if (pulse.t > 1) {
@@ -791,17 +937,17 @@
           }
         }
 
-        const p = fiberPaths[pulse.pathIdx];
-        const pos = cubicBezierPoint(p, pulse.t);
+        const b = fiberBundles[pulse.bundleIdx];
+        const pos = getStrandPoint(b, pulse.strand, pulse.t);
         const fade = Math.sin(pulse.t * Math.PI);
-        const radius = pulse.burst ? 14 : 10 + nodeGlow * 4;
+        const radius = pulse.burst ? 14 : 9 + nodeGlow * 4;
 
         const glow = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, radius);
-        if (p.isGreen || pulse.burst) {
-          glow.addColorStop(0, `rgba(56, 239, 125, ${Math.min(1, 0.85 * fade)})`);
+        if (b.isGreen || pulse.burst) {
+          glow.addColorStop(0, `rgba(56, 239, 125, ${Math.min(1, 0.9 * fade)})`);
           glow.addColorStop(1, 'rgba(56, 239, 125, 0)');
         } else {
-          glow.addColorStop(0, `rgba(0, 229, 255, ${Math.min(1, 0.85 * fade)})`);
+          glow.addColorStop(0, `rgba(0, 229, 255, ${Math.min(1, 0.9 * fade)})`);
           glow.addColorStop(1, 'rgba(0, 229, 255, 0)');
         }
 
@@ -812,15 +958,15 @@
 
         ctx.fillStyle = `rgba(255, 255, 255, ${0.95 * fade})`;
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, pulse.burst ? 2.4 : 1.8, 0, Math.PI * 2);
+        ctx.arc(pos.x, pos.y, pulse.burst ? 2.4 : 1.7, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Draw holographic click target rings on server/router
+      // Draw Holographic Click Sonar Rings
       for (let i = targetRings.length - 1; i >= 0; i--) {
         const tr = targetRings[i];
-        tr.r += 1.8;
-        tr.alpha -= 0.016;
+        tr.r += 1.7;
+        tr.alpha -= 0.015;
         if (tr.alpha <= 0) {
           targetRings.splice(i, 1);
           continue;
@@ -829,20 +975,18 @@
         ctx.strokeStyle = tr.isGreen
           ? `rgba(56, 239, 125, ${tr.alpha})`
           : `rgba(0, 229, 255, ${tr.alpha})`;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
 
-      // Draw 3D Isometric Server Racks, Routers, Switches & HUD Cards
-      const baseAlpha = width < 768 ? 0.28 : 0.42;
+      // Draw Solid 3D Isometric Hardware & Diagnostic HUD Cards
       nodes.forEach((n) => {
-        const activeAlpha = Math.min(0.98, baseAlpha + n.glow * 0.56);
-        if (n.type === 'rack') drawIsoServerRack(n, activeAlpha, n.glow);
-        else if (n.type === 'router') drawIsoRouter(n, activeAlpha, n.glow);
-        else if (n.type === 'switch') drawIsoSwitch(n, activeAlpha, n.glow);
+        if (n.type === 'rack') drawRich3DServerTower(n, n.glow, time);
+        else if (n.type === 'router') drawRich3DRouter(n, n.glow, time);
+        else if (n.type === 'switch') drawRich3DSwitch(n, n.glow, time);
         drawDiagnosticHUD(n, n.glow);
       });
 
@@ -851,7 +995,7 @@
 
     window.addEventListener('resize', initScene);
     initScene();
-    render();
+    requestAnimationFrame(render);
   </script>
 </body>
 </html>
