@@ -69,7 +69,6 @@
       min-height: 100vh;
     }
 
-    /* Fixed 3D NOC Datacenter Wallpaper Layer */
     .noc-wallpaper {
       position: fixed;
       inset: 0;
@@ -113,4 +112,487 @@
       width: 40px; height: 40px; border: 2px solid var(--primary-cyan);
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       display: flex; align-items: center; justify-content: center;
-      background: rgba(0, 229, 255, 0.12); box
+      background: rgba(0, 229, 255, 0.12); box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+      overflow: hidden;
+    }
+    .brand-logo span { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 800; color: var(--primary-cyan); letter-spacing: -1px; }
+    .brand-name { font-size: 1.2rem; font-weight: 800; letter-spacing: 1.5px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+
+    .hero { padding: 26px 0 44px; text-align: center; }
+    h1.hero-title { font-size: 2.6rem; font-weight: 800; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.5px; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.98); }
+    .hero-subtitle { color: var(--primary-cyan); font-size: 1.15rem; font-weight: 600; margin-bottom: 18px; line-height: 1.4; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.98); }
+    .hero-desc { color: #e2e8f0; font-size: 0.98rem; max-width: 640px; margin: 0 auto 30px; line-height: 1.6; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 38px; }
+
+    .btn-resume {
+      background: #00e5ff; color: #070d18; font-weight: 700; padding: 13px 26px;
+      border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center;
+      gap: 8px; box-shadow: 0 0 25px rgba(0, 229, 255, 0.5); border: 1px solid #00e5ff; transition: 0.3s;
+    }
+    .btn-resume:hover { box-shadow: 0 0 35px rgba(0, 229, 255, 0.85); transform: translateY(-2px); }
+    .btn-outline {
+      background: rgba(10, 17, 24, 0.92); color: #00e5ff; border: 1.5px solid rgba(0, 229, 255, 0.55);
+      padding: 13px 24px; border-radius: 12px; text-decoration: none; font-weight: 700;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.18); transition: 0.3s;
+    }
+    .btn-outline:hover { background: rgba(0, 229, 255, 0.16); transform: translateY(-2px); }
+    .btn-block-row { width: 100%; display: flex; justify-content: center; }
+
+    .metrics-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 36px 0 20px; }
+    .metric-card {
+      background: linear-gradient(180deg, rgba(14, 24, 33, 0.92), rgba(8, 14, 20, 0.96));
+      border: 1px solid rgba(0, 229, 255, 0.30); padding: 18px; border-radius: 14px; text-align: center;
+      backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      position: relative; overflow: hidden;
+    }
+    .metric-card::after {
+      content: ""; position: absolute; bottom: 0; left: 16%; right: 16%; height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--primary-cyan), var(--accent-green));
+      box-shadow: 0 0 12px var(--primary-cyan);
+    }
+    .metric-val { font-size: 1.65rem; font-weight: 800; color: var(--primary-cyan); font-family: var(--font-mono); }
+    .metric-lbl { font-size: 0.75rem; color: var(--text-sub); text-transform: uppercase; margin-top: 4px; font-weight: 600; }
+
+    .section-wrap { padding: 35px 0; }
+    .sec-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 22px; display: flex; align-items: center; gap: 10px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+    .sec-title::before { content: ""; width: 4px; height: 22px; background: var(--primary-cyan); border-radius: 2px; box-shadow: 0 0 10px var(--primary-cyan); }
+
+    .exp-card { background: var(--bg-card); border: 1px solid var(--border-line); padding: 22px; border-radius: 14px; margin-bottom: 18px; backdrop-filter: blur(14px); }
+    .exp-role { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .exp-company { color: var(--primary-cyan); font-weight: 600; font-size: 0.9rem; margin: 4px 0 6px; }
+    .exp-date { font-size: 0.8rem; color: var(--text-sub); font-family: var(--font-mono); margin-bottom: 12px; }
+    .exp-duties li { list-style: none; position: relative; padding-left: 18px; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-sub); }
+    .exp-duties li::before { content: "•"; color: var(--primary-cyan); position: absolute; left: 0; font-weight: bold; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .skill-box { background: var(--bg-card); border: 1px solid var(--border-line); padding: 20px; border-radius: 14px; backdrop-filter: blur(14px); }
+    .skill-box h3 { font-size: 1.05rem; margin-bottom: 14px; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .skill-box h3 i { color: var(--primary-cyan); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-list span { background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.22); color: #e2e8f0; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-family: var(--font-mono); }
+
+    .edu-card-single { background: var(--bg-card); border: 1px solid var(--border-line); padding: 22px 24px; border-radius: 14px; backdrop-filter: blur(14px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .edu-degree { font-size: 1.15rem; font-weight: 700; color: #ffffff; }
+    .edu-school { color: var(--primary-cyan); font-weight: 600; font-size: 0.95rem; margin-top: 4px; display: flex; align-items: center; gap: 8px; }
+    .edu-year { font-size: 0.85rem; color: var(--accent-green); font-family: var(--font-mono); background: rgba(56, 239, 125, 0.12); border: 1px solid rgba(56, 239, 125, 0.35); padding: 6px 14px; border-radius: 8px; }
+
+    .contact-card { background: var(--bg-card); border: 1.5px solid var(--border-line); padding: 28px; border-radius: 16px; backdrop-filter: blur(16px); text-align: center; margin-top: 10px; }
+    .contact-name { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; margin-bottom: 6px; }
+    .contact-role-sub { color: var(--primary-cyan); font-size: 0.95rem; font-weight: 600; margin-bottom: 22px; font-family: var(--font-mono); }
+    .contact-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .contact-btn-item { display: inline-flex; align-items: center; gap: 10px; background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.45); padding: 12px 20px; border-radius: 10px; color: #ffffff; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: 0.3s; }
+    .contact-btn-item i { color: var(--primary-cyan); font-size: 1.1rem; }
+    .contact-btn-item:hover { background: rgba(0, 229, 255, 0.18); border-color: var(--primary-cyan); transform: translateY(-2px); }
+
+    footer { text-align: center; padding: 30px 0; color: var(--text-sub); font-size: 0.8rem; border-top: 1px solid rgba(0, 229, 255, 0.14); background: rgba(6, 12, 18, 0.65); }
+  </style>
+</head>
+<body>
+
+  <div class="noc-wallpaper"></div>
+  <canvas id="infra-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <nav>
+        <div class="brand">
+          <div class="brand-logo"><span>AN</span></div>
+          <div class="brand-name">AVISH NAYEE</div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">IT Support<br>&amp;<br>Systems Engineer</h1>
+      <p class="hero-subtitle">Cloud Identity, Endpoint Infrastructure &amp;<br>Network Operations</p>
+      <p class="hero-desc">Managing IT ecosystems across 200+ endpoints. Expert in Active Directory, Microsoft 365, Windows Server, and secure LAN/WAN/VPN infrastructure with 99%+ uptime.</p>
+
+      <div class="hero-actions">
+        <a href="New%20Avish_Nayee_IT_Resume-v2.pdf" download="Avish_Nayee_Resume.pdf" class="btn-resume"><i class="fa-solid fa-download"></i> Download Resume</a>
+        <a href="mailto:avishnayee1152@gmail.com" class="btn-outline">Get in Touch</a>
+        <div class="btn-block-row"><a href="https://linkedin.com/in/avishnayee" target="_blank" class="btn-outline" style="min-width: 140px; margin-top: 6px;">LinkedIn</a></div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-card"><div class="metric-val">200+</div><div class="metric-lbl">Endpoints Managed</div></div>
+        <div class="metric-card"><div class="metric-val">99%+</div><div class="metric-lbl">System Uptime</div></div>
+        <div class="metric-card"><div class="metric-val">98%+</div><div class="metric-lbl">SLA Met</div></div>
+        <div class="metric-card"><div class="metric-val">1Month</div><div class="metric-lbl">Notice Period</div></div>
+      </div>
+    </section>
+
+    <section class="section-wrap">
+      <h2 class="sec-title">Work Experience</h2>
+
+      <div class="exp-card">
+        <div class="exp-role">Executive – Desktop Support Engineer</div>
+        <div class="exp-company">Torrent Electricals — Ahmedabad</div>
+        <div class="exp-date">Dec 2025 – Present</div>
+        <ul class="exp-duties">
+          <li>Manage end-to-end IT desktop infrastructure, resolving L1/L2 incidents to maintain 99%+ system uptime.</li>
+          <li>Administer Windows Server environments, Active Directory user permissions, and Microsoft 365 services.</li>
+          <li>Execute proactive patch management, OS deployments, and endpoint security compliance.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">Hardware &amp; Network Engineer</div>
+        <div class="exp-company">Webindia Inc — Ahmedabad</div>
+        <div class="exp-date">Sep 2024 – Mar 2025</div>
+        <ul class="exp-duties">
+          <li>Maintained 200+ hardware endpoints including workstations, printers, and switches.</li>
+          <li>Configured and troubleshot multi-node LAN/WAN networks, cabling, and router settings.</li>
+          <li>Handled system diagnostics, disk cloning, and rapid data recovery operations.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">IT Infra Desktop Engineer</div>
+        <div class="exp-company">Dev Information Technology Ltd — Ahmedabad</div>
+        <div class="exp-date">Sep 2023 – Sep 2024</div>
+        <ul class="exp-duties">
+          <li>Delivered technical support across Windows &amp; Linux environments maintaining 98%+ SLA targets.</li>
+          <li>Configured VPN tunnels and local network connections for remote operations.</li>
+          <li>Managed Active Directory user provisioning, de-provisioning, and role-based permissions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-wrap">
+      <h2 class="sec-title">Core Technical Expertise</h2>
+      <div class="grid-2">
+        <div class="skill-box"><h3><i class="fa-solid fa-cloud"></i> Directory &amp; Cloud</h3><div class="tag-list"><span>Active Directory (AD DS)</span><span>Azure AD / Entra ID</span><span>Microsoft 365 Admin</span><span>GPO Management</span></div></div>
+        <div class="skill-box"><h3><i class="fa-solid fa-network-wired"></i> Networking &amp; Security</h3><div class="tag-list"><span>LAN/WAN Routing</span><span>TCP/IP &amp; DNS/DHCP</span><span>VPN Configuration</span><span>Firewall &amp; Patching</span></div></div>
+        <div class="skill-box"><h3><i class="fa-solid fa-server"></i> Hardware &amp; Infra</h3><div class="tag-list"><span>Enterprise Workstations</span><span>Network Printers</span><span>Structured Cabling</span><span>Data Recovery</span></div></div>
+        <div class="skill-box"><h3><i class="fa-solid fa-headset"></i> ITSM &amp; Operations</h3><div class="tag-list"><span>SLA Ticket Management</span><span>Remote Support (RDP/AnyDesk)</span><span>Asset Tracking</span><span>OS Deployment</span></div></div>
+      </div>
+    </section>
+
+    <section class="section-wrap">
+      <h2 class="sec-title">Education</h2>
+      <div class="edu-card-single"><div><div class="edu-degree">Diploma in Computer Engineering</div><div class="edu-school"><i class="fa-solid fa-graduation-cap"></i> Swarnim Startup University</div></div><div class="edu-year">Graduated: 2023</div></div>
+    </section>
+
+    <section class="section-wrap">
+      <h2 class="sec-title">Get In Touch</h2>
+      <div class="contact-card">
+        <div class="contact-name">Nayee Avishkumar Navinchandra</div>
+        <div class="contact-role-sub">// IT Support &amp; Systems Engineer</div>
+        <div class="contact-grid">
+          <a href="tel:+919723338870" class="contact-btn-item"><i class="fa-solid fa-phone"></i> +91 9723338870</a>
+          <a href="https://wa.me/919723338870" target="_blank" class="contact-btn-item" style="border-color: rgba(56, 239, 125, 0.5);"><i class="fa-brands fa-whatsapp" style="color: #38ef7d;"></i> WhatsApp Chat</a>
+          <a href="mailto:avishnayee1152@gmail.com" class="contact-btn-item"><i class="fa-solid fa-envelope"></i> Email Me</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Nayee Avishkumar Navinchandra • IT Systems Portfolio</footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('infra-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height, hotspots = [], targetRings = [], dataPackets = [];
+    const mouse = { x: -9999, y: -9999, active: false };
+    let pinnedIdx = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.active = false;
+    });
+
+    function triggerHotspot(cx, cy) {
+      let nearestIdx = -1;
+      let minDist = Infinity;
+      hotspots.forEach((h, idx) => {
+        const d = Math.hypot(cx - h.x, cy - h.y);
+        if (d < minDist) {
+          minDist = d;
+          nearestIdx = idx;
+        }
+      });
+
+      if (nearestIdx !== -1) {
+        const target = hotspots[nearestIdx];
+        target.boost = 1.0;
+        pinnedIdx = nearestIdx;
+
+        targetRings.push({ x: target.x, y: target.y, r: 6, alpha: 0.98, isGreen: target.isGreen });
+        setTimeout(() => {
+          targetRings.push({ x: target.x, y: target.y, r: 4, alpha: 0.85, isGreen: target.isGreen });
+        }, 120);
+        setTimeout(() => {
+          targetRings.push({ x: target.x, y: target.y, r: 2, alpha: 0.70, isGreen: target.isGreen });
+        }, 240);
+
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            dataPackets.push({
+              x0: target.x,
+              y0: target.y + 18,
+              x1: target.side === 'left' ? width * 0.28 : width * 0.72,
+              y1: height * 0.92,
+              t: 0,
+              speed: 0.015 + i * 0.002,
+              isGreen: target.isGreen
+            });
+          }, i * 90);
+        }
+      }
+    }
+
+    window.addEventListener('click', (e) => {
+      triggerHotspot(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+        mouse.active = true;
+        triggerHotspot(mouse.x, mouse.y);
+      }
+    }, { passive: true });
+
+    function initHotspots() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+
+      const specs = [
+        {
+          side: 'left',
+          isGreen: false,
+          rx: 0.165,
+          ry: 0.51,
+          title: 'NODE: SRV-01 // ONLINE',
+          stat1: '• CPU: 14%  • RAM: 32%',
+          stat2: '• UPTIME: 99.99%'
+        },
+        {
+          side: 'left',
+          isGreen: true,
+          rx: 0.095,
+          ry: 0.62,
+          title: 'NODE: AD-DC01 // SYNCED',
+          stat1: '• M365 + ENTRA ID: OK',
+          stat2: '• 200+ ENDPOINTS ACTIVE'
+        },
+        {
+          side: 'right',
+          isGreen: true,
+          rx: 0.80,
+          ry: 0.35,
+          title: 'EDGE-FW // SECURE',
+          stat1: '• ACTIVE  • 0 THREATS',
+          stat2: '• IDS/IPS SHIELD: ON'
+        },
+        {
+          side: 'right',
+          isGreen: false,
+          rx: 0.865,
+          ry: 0.46,
+          title: 'CORE-RTR-01 // 100 Gbps',
+          stat1: '• LATENCY: 2ms • BGP UP',
+          stat2: '• VPN TUNNELS: VERIFIED'
+        }
+      ];
+
+      hotspots = specs.map((s, idx) => ({
+        ...s,
+        x: width * s.rx,
+        y: height * s.ry,
+        glow: idx === 0 ? 0.85 : 0,
+        boost: idx === 0 ? 0.85 : 0
+      }));
+    }
+
+    function drawTargetReticle(h, g, time) {
+      if (g <= 0.12) return;
+      ctx.save();
+      const accent = h.isGreen ? '#38ef7d' : '#00e5ff';
+      const pulseR = 16 + Math.sin(time * 0.006) * 3;
+
+      ctx.globalAlpha = Math.min(1, g);
+      ctx.shadowColor = accent;
+      ctx.shadowBlur = 16;
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawHUDCard(h, g) {
+      if (g <= 0.20) return;
+
+      const isMobile = width < 768;
+      ctx.save();
+
+      const accent = h.isGreen ? '#38ef7d' : '#00e5ff';
+      const borderCol = h.isGreen ? 'rgba(56, 239, 125, 0.9)' : 'rgba(0, 229, 255, 0.9)';
+      ctx.globalAlpha = Math.min(1, (g - 0.18) * 1.3);
+
+      if (isMobile) {
+        const boxW = Math.min(width - 36, 276);
+        const boxH = 44;
+        const bx = (width - boxW) / 2;
+        const by = height - 64;
+
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = 'rgba(7, 15, 22, 0.95)';
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.font = '700 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(h.title, bx + 10, by + 16);
+
+        ctx.font = '500 8px "JetBrains Mono", monospace';
+        ctx.fillStyle = accent;
+        ctx.fillText(`${h.stat1}  ${h.stat2}`, bx + 10, by + 32);
+      } else {
+        const boxW = 182;
+        const boxH = 58;
+        const bx = h.side === 'left' ? h.x + 26 : h.x - boxW - 26;
+        const by = h.y - boxH / 2 - 14;
+
+        const lineStartX = h.side === 'left' ? h.x + 14 : h.x - 14;
+        const lineEndX = h.side === 'left' ? bx : bx + boxW;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(lineStartX, h.y);
+        ctx.lineTo(lineEndX, by + boxH * 0.5);
+        ctx.stroke();
+
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = 'rgba(7, 16, 24, 0.92)';
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(h.title, bx + 10, by + 17);
+
+        ctx.font = '500 8.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = accent;
+        ctx.fillText(h.stat1, bx + 10, by + 33);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(h.stat2, bx + 10, by + 47);
+      }
+
+      ctx.restore();
+    }
+
+    function render(time) {
+      ctx.clearRect(0, 0, width, height);
+
+      if (mouse.active) {
+        const spot = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 160);
+        spot.addColorStop(0, 'rgba(0, 229, 255, 0.10)');
+        spot.addColorStop(0.55, 'rgba(56, 239, 125, 0.04)');
+        spot.addColorStop(1, 'rgba(0, 229, 255, 0)');
+        ctx.fillStyle = spot;
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, 160, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      hotspots.forEach((h, idx) => {
+        const dist = mouse.active ? Math.hypot(mouse.x - h.x, mouse.y - h.y) : 9999;
+        const hoverTarget = dist < 170 ? 1 - dist / 170 : 0;
+        if (h.boost > 0) h.boost = Math.max(0, h.boost - 0.004);
+        const pinTarget = (pinnedIdx === idx && h.boost > 0.1) ? h.boost : 0;
+        const targetGlow = Math.max(hoverTarget, pinTarget);
+        h.glow += (targetGlow - h.glow) * 0.14;
+      });
+
+      for (let i = targetRings.length - 1; i >= 0; i--) {
+        const tr = targetRings[i];
+        tr.r += 1.7;
+        tr.alpha -= 0.015;
+        if (tr.alpha <= 0) {
+          targetRings.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.strokeStyle = tr.isGreen
+          ? `rgba(56, 239, 125, ${tr.alpha})`
+          : `rgba(0, 229, 255, ${tr.alpha})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = dataPackets.length - 1; i >= 0; i--) {
+        const pkt = dataPackets[i];
+        pkt.t += pkt.speed;
+        if (pkt.t > 1) {
+          dataPackets.splice(i, 1);
+          continue;
+        }
+        const px = pkt.x0 + (pkt.x1 - pkt.x0) * pkt.t;
+        const py = pkt.y0 + (pkt.y1 - pkt.y0) * Math.pow(pkt.t, 0.75);
+        const fade = Math.sin(pkt.t * Math.PI);
+
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, 14);
+        glow.addColorStop(0, pkt.isGreen ? `rgba(56, 239, 125, ${0.95 * fade})` : `rgba(0, 229, 255, ${0.95 * fade})`);
+        glow.addColorStop(1, 'rgba(0, 229, 255, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(px, py, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      hotspots.forEach((h) => {
+        drawTargetReticle(h, h.glow, time);
+        drawHUDCard(h, h.glow);
+      });
+
+      requestAnimationFrame(render);
+    }
+
+    window.addEventListener('resize', initHotspots);
+    initHotspots();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
