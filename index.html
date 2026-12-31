@@ -258,26 +258,37 @@
     const canvas = document.getElementById('matrix-canvas');
     const ctx = canvas.getContext('2d');
 
-    let width, height, columns, drops, circuits;
-    const fontSize = 15;
+    let width, height, streams, circuits;
+    const fontSize = 13;
+    const colSpacing = 28;
     const chars = '01';
 
     function initCanvas() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      columns = Math.floor(width / (fontSize * 1.4));
-      drops = Array.from({ length: columns }, () => Math.random() * -50);
+      const columns = Math.floor(width / colSpacing);
+
+      streams = Array.from({ length: columns }, (_, i) => {
+        const len = 5 + Math.floor(Math.random() * 6);
+        return {
+          x: i * colSpacing + 10,
+          y: Math.random() * height,
+          speed: 0.35 + Math.random() * 0.4,
+          digits: Array.from({ length: len }, () => chars[Math.floor(Math.random() * 2)]),
+          tick: 0
+        };
+      });
 
       circuits = [];
-      const traceCount = width < 768 ? 8 : 16;
+      const traceCount = width < 768 ? 6 : 12;
       for (let i = 0; i < traceCount; i++) {
         const isLeft = i % 2 === 0;
-        let x = isLeft ? Math.random() * (width * 0.25) : width - Math.random() * (width * 0.25);
+        let x = isLeft ? Math.random() * (width * 0.22) : width - Math.random() * (width * 0.22);
         let y = Math.random() * height;
         const points = [{ x, y }];
-        const segments = 3 + Math.floor(Math.random() * 3);
+        const segments = 3 + Math.floor(Math.random() * 2);
         for (let s = 0; s < segments; s++) {
-          const step = 40 + Math.random() * 70;
+          const step = 45 + Math.random() * 65;
           const dir = Math.floor(Math.random() * 3);
           if (dir === 0) y += step;
           else if (dir === 1) { x += isLeft ? step * 0.7 : -step * 0.7; y += step * 0.7; }
@@ -295,20 +306,20 @@
         for (let i = 1; i < c.points.length; i++) {
           ctx.lineTo(c.points[i].x, c.points[i].y);
         }
-        ctx.strokeStyle = 'rgba(0, 229, 255, 0.08)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.05)';
+        ctx.lineWidth = 1;
         ctx.stroke();
 
         c.points.forEach((pt, idx) => {
           if (idx === 0 || idx === c.points.length - 1) {
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 229, 255, 0.22)';
+            ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
             ctx.fill();
           }
         });
 
-        c.pulse += 0.008;
+        c.pulse += 0.003;
         if (c.pulse > 1) c.pulse = 0;
         const segIdx = Math.floor(c.pulse * (c.points.length - 1));
         const segT = (c.pulse * (c.points.length - 1)) % 1;
@@ -318,39 +329,47 @@
           const px = p1.x + (p2.x - p1.x) * segT;
           const py = p1.y + (p2.y - p1.y) * segT;
           ctx.beginPath();
-          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 239, 125, 0.65)';
+          ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 239, 125, 0.35)';
           ctx.fill();
         }
       });
     }
 
     function draw() {
-      ctx.fillStyle = 'rgba(18, 20, 24, 0.16)';
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
       drawCircuits();
 
       ctx.font = fontSize + 'px "JetBrains Mono", monospace';
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const x = i * (fontSize * 1.4);
-        const y = drops[i] * fontSize;
+      streams.forEach((s) => {
+        const distFromCenter = Math.abs(s.x - width / 2) / (width / 2);
+        const maxAlpha = 0.03 + distFromCenter * 0.12;
 
-        const distFromCenter = Math.abs(x - width / 2) / (width / 2);
-        const baseAlpha = 0.07 + distFromCenter * 0.22;
-
-        ctx.fillStyle = Math.random() > 0.85
-          ? `rgba(56, 239, 125, ${baseAlpha + 0.12})`
-          : `rgba(0, 229, 255, ${baseAlpha})`;
-
-        ctx.fillText(text, x, y);
-
-        if (y > height && Math.random() > 0.98) {
-          drops[i] = 0;
+        s.tick++;
+        if (s.tick % 24 === 0) {
+          const randIdx = Math.floor(Math.random() * s.digits.length);
+          s.digits[randIdx] = chars[Math.floor(Math.random() * 2)];
         }
-        drops[i] += 0.45;
-      }
+
+        s.digits.forEach((digit, idx) => {
+          const dy = s.y - idx * (fontSize + 4);
+          if (dy > -20 && dy < height + 20) {
+            const fade = 1 - idx / s.digits.length;
+            const alpha = maxAlpha * fade;
+            ctx.fillStyle = idx === 0
+              ? `rgba(56, 239, 125, ${alpha * 1.4})`
+              : `rgba(0, 229, 255, ${alpha})`;
+            ctx.fillText(digit, s.x, dy);
+          }
+        });
+
+        s.y += s.speed;
+        if (s.y - s.digits.length * (fontSize + 4) > height) {
+          s.y = -10;
+        }
+      });
+
       requestAnimationFrame(draw);
     }
 
